@@ -3,6 +3,9 @@ vim.filetype.add {
 		-- Treat MDX files as markdown until there's a first-class Treesitter
 		-- parser.
 		mdx = "markdown",
+
+		-- Grafana `.alloy` configuration files
+		alloy = "hcl",
 	},
 	filename = {
 		-- JSON configuration files that can contain comments
