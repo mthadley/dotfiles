@@ -54,6 +54,17 @@ rex.bind("ctrl+a>c", "client.tab.new")
 -- Zoom the pane: z (`resize-pane -Z`).
 rex.bind("ctrl+a>z", "pane.zoom")
 
+-- Even out the splits: E (`select-layout -E`).
+rex.bind("ctrl+a>shift+e", "pane.balance")
+
+-- Tabs (tmux windows): n and p for next and previous, `,` to rename, & to close
+-- (`kill-window`), and ! to move the pane into a tab of its own (`break-pane`).
+rex.bind("ctrl+a>n", "client.tab.next")
+rex.bind("ctrl+a>p", "client.tab.previous")
+rex.bind("ctrl+a>,", "client.tab.rename")
+rex.bind("ctrl+a>shift+7", "client.tab.close")
+rex.bind("ctrl+a>shift+1", "pane.move_to_new_tab")
+
 -- Go to a tab: 0 to 9 (`select-window -t :=N`). tmux numbered windows from 0 and
 -- Rex numbers tabs from 1, so each digit keeps its tmux position: 0 is the first
 -- tab, 1 the second, ... 9 the tenth.
