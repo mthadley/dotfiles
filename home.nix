@@ -68,6 +68,7 @@
     ./programs/fish
     ./programs/fzf.nix
     ./programs/git.nix
+    ./programs/karabiner
     ./programs/konsole.nix
     ./programs/mise.nix
     ./programs/neovim
@@ -77,6 +78,7 @@
     ./programs/opencode.nix
     ./programs/psql.nix
     ./programs/readline.nix
+    ./programs/rex
     ./programs/ripgrep.nix
     ./programs/sqlite.nix
     ./programs/stylua.nix
