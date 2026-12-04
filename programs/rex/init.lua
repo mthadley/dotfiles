@@ -65,6 +65,12 @@ rex.bind("ctrl+a>,", "client.tab.rename")
 rex.bind("ctrl+a>shift+7", "client.tab.close")
 rex.bind("ctrl+a>shift+1", "pane.move_to_new_tab")
 
+-- Close the pane: x (`kill-pane`).
+rex.bind("ctrl+a>x", "pane.close")
+
+-- Open the session picker, same as cmd+k: w (`choose-tree -Zw`).
+rex.bind("ctrl+a>w", "session.switch")
+
 -- Move panes
 rex.bind("ctrl+a>shift+[", "pane.move", { direction = "left" })
 rex.bind("ctrl+a>shift+]", "pane.move", { direction = "right" })
