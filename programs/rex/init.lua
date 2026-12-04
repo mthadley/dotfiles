@@ -65,6 +65,10 @@ rex.bind("ctrl+a>,", "client.tab.rename")
 rex.bind("ctrl+a>shift+7", "client.tab.close")
 rex.bind("ctrl+a>shift+1", "pane.move_to_new_tab")
 
+-- Move panes
+rex.bind("ctrl+a>shift+[", "pane.move", { direction = "left" })
+rex.bind("ctrl+a>shift+]", "pane.move", { direction = "right" })
+
 -- Go to a tab: 0 to 9 (`select-window -t :=N`). tmux numbered windows from 0 and
 -- Rex numbers tabs from 1, so each digit keeps its tmux position: 0 is the first
 -- tab, 1 the second, ... 9 the tenth.

@@ -15,7 +15,7 @@
       # Active pane
       "Workspace.showsActivePaneBorder" = true;
       "Workspace.activePaneBorderColor" = "green";
-      "Workspace.activePaneBorderOpacity" = 0.25;
+      "Workspace.activePaneBorderOpacity" = 0.33;
       "Workspace.inactivePaneContentOpacity" = 1.0;
       "Workspace.inactivePaneSurfaceOpacity" = 1.0;
 
