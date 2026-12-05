@@ -28,7 +28,8 @@ local group = vim.api.nvim_create_augroup("mthadley:options", {})
 
 vim.api.nvim_create_autocmd("CursorHold", {
 	callback = function(event)
-		if vim.api.nvim_buf_get_option(event.buf, "buftype") ~= "nofile" then
+		-- `:checktime` shouldn't be called in the command-line window
+		if vim.fn.getcmdwintype() == "" then
 			vim.cmd "checktime"
 		end
 	end,
