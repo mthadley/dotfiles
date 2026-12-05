@@ -26,7 +26,6 @@ set.guicursor = "n-v-c-sm:block,t-i-ci-ve:ver25,r-cr-o:hor20"
 
 local group = vim.api.nvim_create_augroup("mthadley:options", {})
 
-set.autoread = true
 vim.api.nvim_create_autocmd("CursorHold", {
 	callback = function(event)
 		if vim.api.nvim_buf_get_option(event.buf, "buftype") ~= "nofile" then
