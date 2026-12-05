@@ -10,8 +10,6 @@
       nixpkgs-fmt
       shellcheck
       stylua
-    ] ++ lib.optionals pkgs.stdenv.isLinux [
-      keyswitch
     ];
 
     sessionVariables = with pkgs.stdenv.hostPlatform; {
