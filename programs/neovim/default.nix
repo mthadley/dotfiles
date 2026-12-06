@@ -1,18 +1,5 @@
 { pkgs, ... }:
 
-let
-  # TODO: Remove when updating to the next `nixpkgs` release
-  nvim-lspconfig = pkgs.vimPlugins.nvim-lspconfig.overrideAttrs (old: rec {
-    version = "2.12.0";
-    name = "vimplugin-${old.pname}-${version}";
-    src = pkgs.fetchFromGitHub {
-      owner = "neovim";
-      repo = "nvim-lspconfig";
-      tag = "v${version}";
-      hash = "sha256-FPk6fSdp13byZBp4pAPng1WefLEGoeauNcw62s/+i2Y=";
-    };
-  });
-in
 {
   home.packages = with pkgs; [
     luaPackages.tree-sitter-cli
