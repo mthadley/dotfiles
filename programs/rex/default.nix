@@ -6,7 +6,7 @@
   # Rex doesn't read these from `init.lua` yet. The Mac app keeps them in its
   # user defaults, under key names that aren't documented and so may change
   # between releases.
-  targets.darwin.defaults = lib.mkIf pkgs.stdenv.isDarwin {
+  targets.darwin.defaults = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     "com.superlogical.rex" = {
       # Settings > Terminal > Typography.
       "Workspace.terminalFontName" = "Monaco";

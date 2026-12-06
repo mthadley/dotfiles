@@ -18,7 +18,7 @@
       # doesn't recognize the `tmux-256color` terminfo. Most modern
       # versions of linux don't have this problem. Stolen from:
       # https://gist.github.com/bbqtd/a4ac060d6f6b9ea6fe3aabe735aa9d95
-      if pkgs.stdenv.isDarwin then
+      if pkgs.stdenv.hostPlatform.isDarwin then
         "screen-256color"
       else
         "tmux-256color";
@@ -26,7 +26,7 @@
 
     # This tries to set $TMUX_TMPDIR to /run/... which doesn't
     # seem to work on MacOS.
-    secureSocket = !pkgs.stdenv.isDarwin;
+    secureSocket = !pkgs.stdenv.hostPlatform.isDarwin;
 
     extraConfig = ''
       # general options

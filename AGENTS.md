@@ -94,7 +94,7 @@ These are the repo's "lint" equivalents.
   - Derivation names are short and descriptive (`name = "base16";`).
 - Errors / safety:
   - Avoid embedding host-specific absolute paths unless gated (see Darwin `SSH_AUTH_SOCK`).
-  - When adding platform-specific behavior, use `pkgs.stdenv.isDarwin` / `isLinux` checks.
+  - When adding platform-specific behavior, use `pkgs.stdenv.hostPlatform.isDarwin` / `isLinux` checks.
 
 ### Lua (Neovim config under `programs/neovim/config/`)
 

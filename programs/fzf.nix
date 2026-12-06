@@ -8,7 +8,7 @@ in
     enable = true;
 
     defaultCommand = defaultFilesCommand;
-    fileWidgetCommand = defaultFilesCommand;
+    fileWidget.command = defaultFilesCommand;
 
     # Some suble tweaks to align with my `base16-ocean` preference. Actual
     # values were pulled from here:
