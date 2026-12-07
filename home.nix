@@ -9,7 +9,6 @@
       jq
       nixpkgs-fmt
       shellcheck
-      stylua
     ];
 
     sessionVariables = with pkgs.stdenv.hostPlatform; {
