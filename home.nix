@@ -80,6 +80,7 @@
     ./programs/sqlite.nix
     ./programs/stylua.nix
     ./programs/tmux.nix
+    ./programs/tuicr.nix
     ./programs/zoxide.nix
   ];
 
