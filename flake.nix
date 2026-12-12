@@ -19,55 +19,59 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { nixpkgs, home-manager, flake-utils, zimilar-zort, llm-agents, ... }:
+  outputs =
     {
-      packages = flake-utils.lib.eachDefaultSystemMap (system:
+      nixpkgs,
+      home-manager,
+      flake-utils,
+      zimilar-zort,
+      llm-agents,
+      ...
+    }:
+    {
+      packages = flake-utils.lib.eachDefaultSystemMap (
+        system:
         let
           mkHomeConfig = { username, name }: {
-            ${name} = home-manager.lib.homeManagerConfiguration
-              rec {
-                pkgs = nixpkgs.legacyPackages.${system};
+            ${name} = home-manager.lib.homeManagerConfiguration rec {
+              pkgs = nixpkgs.legacyPackages.${system};
 
-                extraSpecialArgs = {
-                  llmPkgs = llm-agents.packages.${system};
-                };
+              extraSpecialArgs = {
+                llmPkgs = llm-agents.packages.${system};
+              };
 
-                modules = [
-                  ./home.nix
-                  {
-                    home = {
-                      inherit username;
+              modules = [
+                ./home.nix
+                {
+                  home = {
+                    inherit username;
 
-                      homeDirectory =
-                        if pkgs.stdenv.hostPlatform.isDarwin
-                        then "/Users/${username}"
-                        else "/home/${username}";
+                    homeDirectory =
+                      if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}";
 
-                      sessionVariables = {
-                        HOME_MANAGER_CONFIG = name;
-                      };
-
-                      # Update the state version as needed.
-                      # See the changelog here:
-                      # https://nix-community.github.io/home-manager/release-notes.html#sec-release-21.05
-                      stateVersion = "23.11";
+                    sessionVariables = {
+                      HOME_MANAGER_CONFIG = name;
                     };
 
-                    nixpkgs.overlays = [ zimilar-zort.overlays.${system}.default ];
-                  }
-                ];
-              };
+                    # Update the state version as needed.
+                    # See the changelog here:
+                    # https://nix-community.github.io/home-manager/release-notes.html#sec-release-21.05
+                    stateVersion = "23.11";
+                  };
+
+                  nixpkgs.overlays = [ zimilar-zort.overlays.${system}.default ];
+                }
+              ];
+            };
           };
         in
         {
           homeConfigurations =
-            mkHomeConfig
-              {
-                name = "mthadley-paper";
-                username = "mthadley";
-              } //
-
             mkHomeConfig {
+              name = "mthadley-paper";
+              username = "mthadley";
+            }
+            // mkHomeConfig {
               name = "mthadley-home";
               username = "mthadley";
             };

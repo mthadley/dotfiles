@@ -8,8 +8,6 @@
       let
         overlayDir = ../../overlays;
       in
-      builtins.map
-        (n: import (overlayDir + "/${n}"))
-        (builtins.attrNames (builtins.readDir overlayDir));
+      builtins.map (n: import (overlayDir + "/${n}")) (builtins.attrNames (builtins.readDir overlayDir));
   };
 }

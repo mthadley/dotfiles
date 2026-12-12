@@ -18,10 +18,7 @@
       # doesn't recognize the `tmux-256color` terminfo. Most modern
       # versions of linux don't have this problem. Stolen from:
       # https://gist.github.com/bbqtd/a4ac060d6f6b9ea6fe3aabe735aa9d95
-      if pkgs.stdenv.hostPlatform.isDarwin then
-        "screen-256color"
-      else
-        "tmux-256color";
+      if pkgs.stdenv.hostPlatform.isDarwin then "screen-256color" else "tmux-256color";
     escapeTime = 10;
 
     # This tries to set $TMUX_TMPDIR to /run/... which doesn't
