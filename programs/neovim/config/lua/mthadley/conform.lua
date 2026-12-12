@@ -10,7 +10,7 @@ require("conform").setup {
 		lua = { "stylua" },
 		markdown = { "prettier" },
 		mdx = { "prettier" },
-		nix = { "nixpkgs_fmt" },
+		nix = { "nixfmt" },
 		python = { "ruff_format", "black" },
 		templ = { "templ" },
 		terraform = { "terraform_fmt" },

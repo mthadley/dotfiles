@@ -7,7 +7,7 @@
       fastfetch
       gh
       jq
-      nixpkgs-fmt
+      nixfmt
       shellcheck
     ];
 
