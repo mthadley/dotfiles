@@ -165,6 +165,7 @@
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_2",
+        "tuicr": "tuicr",
         "zimilar-zort": "zimilar-zort"
       }
     },
@@ -210,6 +211,27 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tuicr": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797086059,
+        "narHash": "sha256-zz5Zk9anj0OcHkb/HDcBR6kn2HtJxanz5iksJiRRke4=",
+        "owner": "agavra",
+        "repo": "tuicr",
+        "rev": "22e389f66f03c461474a9d593974880a3224be3f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "agavra",
+        "ref": "v0.31.0",
+        "repo": "tuicr",
         "type": "github"
       }
     },

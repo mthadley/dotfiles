@@ -16,6 +16,13 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # `tuicr` is fairly new updated more often, hence the flake input.
+    # To update, bump the tag here and run `nix flake update tuicr`.
+    tuicr = {
+      url = "github:agavra/tuicr/v0.31.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -26,6 +33,7 @@
       flake-utils,
       zimilar-zort,
       llm-agents,
+      tuicr,
       ...
     }:
     {
@@ -59,7 +67,10 @@
                     stateVersion = "23.11";
                   };
 
-                  nixpkgs.overlays = [ zimilar-zort.overlays.${system}.default ];
+                  nixpkgs.overlays = [
+                    zimilar-zort.overlays.${system}.default
+                    tuicr.overlays.default
+                  ];
                 }
               ];
             };
